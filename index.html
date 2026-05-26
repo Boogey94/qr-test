@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>OS Detect</title>
+</head>
+<body>
+
+<h1 id="result">Detecting...</h1>
+
+<script>
+  const ua = navigator.userAgent || navigator.vendor || window.opera;
+
+  let os = "Necunoscut";
+
+  if (/android/i.test(ua)) {
+    os = "Android";
+  } else if (/iPhone|iPad|iPod/.test(ua) && !window.MSStream) {
+    os = "iOS";
+  }
+
+  document.getElementById("result").innerText =
+    "Sistem detectat: " + os;
+</script>
+
+</body>
+</html>
